@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>orbit-choreo — 三体周期编舞、4阶 Yoshida 辛积分与蝴蝶效应天文台</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="studio">
+    <header class="topbar">
+      <div class="brand">
+        <span class="orbit-icon"></span>
+        <span>ORBIT CHOREO</span>
+      </div>
+
+      <div class="tele-row">
+        <span class="tele-pill">Yoshida 能量漂移 <strong id="tele-drift">0.00e+0</strong></span>
+        <span class="tele-pill warn" id="tele-extra-pill" style="display:none;"><span id="tele-extra-label">欧拉漂移</span> <strong id="tele-extra-val">0</strong></span>
+        <span class="tele-pill">时间 t = <strong id="tele-time">0.00</strong></span>
+      </div>
+
+      <div class="top-actions">
+        <button class="btn" id="euler-btn" type="button">👻 欧拉法对比</button>
+        <button class="btn" id="pause-btn" type="button">⏸ 暂停</button>
+        <button class="btn" id="reset-btn" type="button">↺ 重置</button>
+        <a class="btn" href="https://github.com/NPLMSHJTR/orbit-choreo" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </header>
+
+    <nav class="preset-bar" id="preset-bar"></nav>
+
+    <main class="workspace">
+      <section class="stage">
+        <canvas id="space-canvas"></canvas>
+        <div class="caption">
+          <h2 id="cap-title"></h2>
+          <div class="formula" id="cap-formula"></div>
+          <p id="cap-note"></p>
+        </div>
+      </section>
+
+      <aside class="sidebar">
+        <div class="card">
+          <h3>哈密顿能量漂移实时示波器</h3>
+          <canvas id="drift-canvas" width="276" height="104"></canvas>
+          <div style="display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);margin-top:6px;">
+            <span style="color:var(--emerald);">● 4阶 Yoshida 辛积分</span>
+            <span style="color:var(--rose);">● 1阶显式欧拉 / 双宇宙偏离</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>观测与发射参数</h3>
+          <div class="field">
+            <div class="field-head"><span>时间流速倍率</span><strong id="val-speed">1.0×</strong></div>
+            <input type="range" id="ctrl-speed" min="0.2" max="3.0" step="0.1" value="1.0" />
+          </div>
+          <div class="field">
+            <div class="field-head"><span>星轨尾迹长度</span><strong id="val-trail">260</strong></div>
+            <input type="range" id="ctrl-trail" min="40" max="600" step="20" value="260" />
+          </div>
+          <div class="field">
+            <div class="field-head"><span>弹弓发射新天体质量</span><strong id="val-mass">0.05</strong></div>
+            <input type="range" id="ctrl-mass" min="0.001" max="1.2" step="0.01" value="0.05" />
+          </div>
+          <div class="field" style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-size:12px;color:var(--muted);">质心相机锁定</span>
+            <input type="checkbox" id="ctrl-com" checked style="accent-color:var(--cyan);" />
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>实时守恒量遥测</h3>
+          <div class="stat-grid">
+            <div class="stat">哈密顿总能量 H<strong id="st-h">0.000000</strong></div>
+            <div class="stat">总角动量 Lz<strong id="st-lz">0.000000</strong></div>
+            <div class="stat">当前天体数<strong id="st-count">3</strong></div>
+            <div class="stat">最大相对误差<strong id="st-maxerr">0.00e+0</strong></div>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

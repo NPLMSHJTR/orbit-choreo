@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run Python symplectic conservation & convergence proofs
+        run: python -m unittest discover -s python/tests -v
+        env:
+          PYTHONPATH: python/src
+      - name: Run Node.js N-body tests
+        run: node --test tests/nbody.test.mjs
+      - name: Verify JS <-> Python 500-step Figure-8 parity (< 1e-12)
+        run: python scripts/verify_parity.py

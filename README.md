@@ -1,2 +1,11 @@
 # orbit-choreo
-4th-order Yoshida symplectic three-body choreographies, 1e-6 twin-universe butterfly chaos, Lagrange L4/L5 Trojans &amp; interactive slingshot sandbox with live energy-drift telemetry and JS&lt;->Python proofs.
+
+**三体周期编舞、4 阶 Yoshida 辛积分与蝴蝶效应天文台** — 采用时间可逆、相空间保体积的 **4 阶 Yoshida 辛积分器**，在浏览器中实时演示 Chenciner–Montgomery 三体 8 字编舞、Šuvakov–Dmitrašinović 蝴蝶/蛾翼周期解、拉格朗日 $L_4/L_5$ 特洛伊稳定带、**双宇宙 $10^{-6}$ 微扰蝴蝶效应实时分裂**、辛积分 vs 欧拉能量漂移示波器与鼠标拉弓发射引力弹弓探测器；独立 Python/JS 500 步逐坐标 `< 1e-12` 校验。
+
+👉 **在线立即体验（GitHub Pages）**：https://nplmshjtr.github.io/orbit-choreo/
+
+## 亮点功能与定理验证
+- **4 阶 Yoshida 辛积分 vs 显式欧拉实时对比**：内置哈密顿能量漂移对数示波器，亲眼见证辛积分保持 $\Delta H \sim 10^{-10}$ 而欧拉法迅速能量爆炸；
+- **双宇宙 $10^{-6}$ 蝴蝶效应**：同步追踪两组初始位置仅差百万分之一的三体宇宙，直观呈现混沌系统的正李雅普诺夫指数分离；
+- **拉格朗日 $L_4 / L_5$ 稳定带**：10 颗特洛伊小行星在满足 Routh 质量比判据的双星系统中沿等边平衡点做蝌蚪形稳定天平动；
+- **三层自动验证（CI）**：Python 4 阶收敛率（步长减半误差缩小 ~16×）+ 8 字形全周期回归 + $L_4$ 共转零受力证明 + Node.js 单测 + JS↔Python 500 步轨迹 `< 1e-12` 跨语言一致性验证。
